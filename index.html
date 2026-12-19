@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nonpareil marbling studio</title>
+<meta name="claude:search" content="Homepage of Nonpareil, an imagined paper-marbling studio. The giant name is wet ink on a live fluid simulation: drag a pin or comb through it, drop colours, then pull a paper print off the water. Below are a scroll-scrubbed recipe, prints hanging as cloth, pigments made of loose powder, and a 3D book bound in your own sheet. Bold pink, red, yellow and indigo. Also an interactive WebGL demo or ink marbling toy.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Marbled paper, made on water. Drag a pin through the ink and pull your own print.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..900;1,8..30,400..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav id="string" aria-label="Sections">
+  <svg aria-hidden="true"><path class="shade"/><path class="twine"/></svg>
+  <a href="#recipe" data-at=".07" data-at-narrow=".11"><span>Recipe</span></a>
+  <a href="#line" data-at=".162" data-at-narrow=".29"><span>Line</span></a>
+  <a href="#pigment" data-at=".265" data-at-narrow=".5"><span>Pigment</span></a>
+  <a href="#book" data-at=".365" data-at-narrow=".7"><span>Book</span></a>
+  <button id="sound" type="button" aria-pressed="false" data-at=".94" data-at-narrow=".9"><span>Sound</span></button>
+</nav>
+
+<main>
+
+<section id="bath">
+  <h1 class="sr">Nonpareil</h1>
+  <canvas id="bath-view" role="img" aria-label="The word Nonpareil in dark ink, floating on a bath of marbled pink, red and yellow. Its lower half has been combed into points."></canvas>
+  <div id="tool" hidden></div>
+  <div class="bench" id="bench">
+    <p id="say" aria-live="polite"><strong>Marbled paper, made on water.</strong> <span>The name above is wet ink. Drag a pin through it, click to drop in colour, then pull a print.</span></p>
+    <div class="kit">
+      <fieldset class="tools">
+        <legend class="sr">Tool</legend>
+        <label><input type="radio" name="tool" value="pin" checked><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 27 8-8"/><path class="solid" d="m12 17 12-12q2-2 3.5-.5t0 3.5L15.5 20q-3 2.5-4.5 1.2T12 17Z"/></svg>Pin</label>
+        <label><input type="radio" name="tool" value="comb"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="solid" d="M3 7h26v7H3z"/><path d="M6 14v12M11 14v12M16 14v12M21 14v12M26 14v12"/></svg>Comb</label>
+        <label><input type="radio" name="tool" value="brush"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="solid" d="m16 13 9-9q2-1 3 0t0 3l-9 9z"/><path d="m16 14-11 7M17 15 7 25M18 16l-7 12M16 14 4 17M19 16l-4 13"/></svg>Brush</label>
+      </fieldset>
+      <fieldset class="tins">
+        <legend class="sr">Ink for the next drop</legend>
+        <label title="Every ink in turn"><input type="radio" name="ink" value="" checked><i class="mix"></i><span class="sr">Every ink in turn</span></label>
+        <label title="First ink"><input type="radio" name="ink" value="0"><i style="--c:var(--c0)"></i><span class="sr">First ink</span></label>
+        <label title="Second ink"><input type="radio" name="ink" value="1"><i style="--c:var(--c1)"></i><span class="sr">Second ink</span></label>
+        <label title="Third ink"><input type="radio" name="ink" value="2"><i style="--c:var(--c2)"></i><span class="sr">Third ink</span></label>
+        <label title="Dark ink"><input type="radio" name="ink" value="3"><i style="--c:var(--c3)"></i><span class="sr">Dark ink</span></label>
+        <label title="Gall: no colour, it pushes the others apart"><input type="radio" name="ink" value="4"><i class="gall"></i><span class="sr">Clear gall, which pushes the others apart</span></label>
+      </fieldset>
+      <button id="reink" class="plain" type="button" title="Swap all the inks"><span class="stripes" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span id="set-name">Madder</span></button>
+      <button id="wash" class="plain" type="button">Clear</button>
+      <button id="pull" class="main" type="button">Pull the print</button>
+    </div>
+  </div>
+</section>
+
+<section id="recipe">
+  <svg class="edge" aria-hidden="true"><path/></svg>
+  <div class="lede">
+    <h2>Four moves make a nonpareil</h2>
+    <p>Scroll to make the sheet. Scroll back and it comes undone, which is more than any real bath can do.</p>
+  </div>
+  <div class="scrub">
+    <div class="stage"><canvas id="recipe-view" role="img" aria-label="A sheet being marbled in step with your scrolling"></canvas></div>
+    <ol>
+      <li>
+        <h3>Throw the ink</h3>
+        <p>Each drop lands on the ones before it and shoves them outward by exactly the area it takes up. Nothing mixes. Everything makes room.</p>
+        <p class="sum"><var>p</var>′ = <var>c</var> + (<var>p</var> − <var>c</var>) √(1 + <var>r</var>² ⁄ |<var>p</var> − <var>c</var>|²)</p>
+      </li>
+      <li>
+        <h3>Rake it up</h3>
+        <p>A rake with wide-set teeth is drawn through the bath. Ink beside a tooth travels with it, and ink between two teeth stays home.</p>
+        <p class="sum"><var>p</var>′ = <var>p</var> + <var>a</var> <var>f</var>(<var>d</var>) <var>ŷ</var></p>
+      </li>
+      <li>
+        <h3>Rake it back</h3>
+        <p>The same rake returns, shifted over by half a gap. Turkish marblers call the result gel-git: come and go.</p>
+        <p class="sum"><var>p</var>′ = <var>p</var> − <var>a</var> <var>f</var>(<var>d</var> + <var>g</var> ⁄ 2) <var>ŷ</var></p>
+      </li>
+      <li>
+        <h3>Comb once across</h3>
+        <p>Fine teeth, one steady pass at right angles, and that is a nonpareil. Run your pointer over the sheet to bring up a loupe. It never blurs, because there is no picture here: every pixel works out its own colour by running the four moves backwards.</p>
+        <p class="sum"><var>p</var>′ = <var>p</var> + <var>b</var> <var>f</var>(<var>d</var>) <var>x̂</var></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="line">
+  <svg class="edge" aria-hidden="true"><path/></svg>
+  <div class="lede">
+    <h2>Hung out to dry</h2>
+    <p>Wet sheets go on the line by their top corners. Push them about, or send one back to the bath and watch it being made.</p>
+  </div>
+  <canvas id="line-view" role="img" aria-label="Marbled sheets pegged to a washing line, swaying"></canvas>
+  <div class="pegs scroll" id="pegs"></div>
+</section>
+
+<section id="pigment">
+  <svg class="edge" aria-hidden="true"><path/></svg>
+  <canvas id="pigment-view" role="img" aria-label="Loose pigment powder heaped into the shape of the thing it comes from"></canvas>
+  <div class="grind">
+    <div class="about">
+      <h2>Every colour was once a thing</h2>
+      <p>Before it is ink it is powder. Draw a finger through it and it will find its way back.</p>
+    </div>
+    <div class="spot" id="spot"></div>
+    <div class="shelf">
+      <fieldset class="jars" id="jars"><legend class="sr">Pigment</legend></fieldset>
+      <div class="origin" id="origin" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <svg class="edge" aria-hidden="true"><path/></svg>
+  <div class="bind">
+    <div>
+      <h2>Bound in your own paper</h2>
+      <p id="book-say">The last sheet you pull goes on the boards. Until then, here is one of ours.</p>
+      <p>Turn the book with a drag. Open it, and the same sheet lies whole across the endpapers.</p>
+      <p class="go"><button id="open-book" class="main" type="button" aria-expanded="false">Open the book</button> <a class="plain" href="#bath">Make another sheet</a></p>
+    </div>
+    <canvas id="book-view" role="img" aria-label="A book with marbled covers, which you can turn and open"></canvas>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="edge" aria-hidden="true"><path/></svg>
+  <div class="foot">
+    <p class="entry"><b>nonpareil</b> <i>noun</i></p>
+    <ol class="senses">
+      <li>A marbled pattern drawn with a fine comb.</li>
+      <li>A size of printing type, about six points.</li>
+      <li>A thing without equal. No two sheets come off the water alike.</li>
+    </ol>
+    <p class="colophon">Nonpareil is an imagined studio. Its water, paper, cloth and powder are simulated live in your browser, with no images, video or libraries.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
